@@ -49,7 +49,10 @@ function beginPlayButton(){if(state!=='menu'&&state!=='results')return;const res
 function prepareGame(restart=false){pipes=[];if(restart){skyOffset=0;skyName=settings.adaptive?(matchMedia('(prefers-color-scheme: dark)').matches?'night-sky':'day-sky'):(Math.random()<.5?'night-sky':'day-sky');}pipesVisible=false;score=0;newRecord=false;state='ready';bird.dynamic=false;bird.speed=1;physicsAccumulator=0;bird.vy=0;bird.rot=0;bird.x=W/2.5;bird.y=H/2;bird.idlePhase=0;bird.anim=0;gameStart=0;lastFlap=0;hasHitGround=false;showResults=false;gameOverTimer=0;resultsTimer=0;chooseBird();}
 function flap(){if(state==='ready'){state='playing';pipesVisible=true;bird.dynamic=true;gameStart=sceneTime;bird.vy=0;flapBird();return;}if(state==='playing')flapBird();}
 function flapBird(){if(!bird.dynamic||bird.y>=H+20)return;lastFlap=sceneTime;bird.rot=.45;bird.vy=477.46;playSound('sfx_wing.caf');}
-function spawnPipe(){const q=Math.floor(H/4),y=Math.floor(Math.random()*(q*2-q+1))+q;const group={x:W+pipeW,y:-352,py:y,scored:false};pipes.push(group);}
+const goldCache={};
+function goldTex(n){if(goldCache[n])return goldCache[n];const im=tex(n);if(!im||!im.complete||!im.naturalWidth)return null;const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const g=c.getContext('2d');g.drawImage(im,0,0);const d=g.getImageData(0,0,c.width,c.height),a=d.data;for(let i=0;i<a.length;i+=4){const l=(a[i]*.3+a[i+1]*.59+a[i+2]*.11)/255;a[i]=Math.min(255,l*320);a[i+1]=Math.min(255,l*258);a[i+2]=Math.min(255,l*60);}g.putImageData(d,0,0);goldCache[n]=c;return c;}
+function spriteImg(im,x,y,s,smoothName){ctx.save();ctx.translate(x,y);ctx.scale(1,-1);ctx.imageSmoothingEnabled=!nearestTextures.has(smoothName);ctx.drawImage(im,-im.width*s/2,-im.height*s/2,im.width*s,im.height*s);ctx.restore();}
+function spawnPipe(){const q=Math.floor(H/4),y=Math.floor(Math.random()*(q*2-q+1))+q;const ahead=pipes.filter(q=>!q.scored&&q.x>bird.x-60).length;const group={x:W+pipeW,y:-352,py:y,scored:false,gold:(score+ahead+1)%100===0};pipes.push(group);}
 function pipeRects(p){return [
 {x:p.x,y:p.y+p.py+pipeH+123.5,w:pipeW,h:pipeH},
 {x:p.x,y:p.y+p.py,w:pipeW,h:pipeH}
@@ -78,7 +81,7 @@ function drawBackground(){// exact atlas sky, scaled 1.5, repeating at original 
 for(let i=0;i<4;i++){const x=i*431-skyOffset;sprite(skyName,x+216,H/3.5+224,1.5);}
 }
 function drawGround(){for(let i=0;i<3;i++){const x=i*671-groundOffset;sprite('land',x+336,112,2);}}
-function drawPipes(){for(const p of pipes){const x=p.x;const y=p.y;const topY=y+p.py+pipeH+123.5;const bottomY=y+p.py;sprite('PipeDown',x,topY,2);sprite('PipeUp',x,bottomY,2);}}
+function drawPipes(){for(const p of pipes){const x=p.x;const y=p.y;const topY=y+p.py+pipeH+123.5;const bottomY=y+p.py;const gd=p.gold?goldTex('PipeDown'):null,gu=p.gold?goldTex('PipeUp'):null;if(gd&&gu){spriteImg(gd,x,topY,2,'PipeDown');spriteImg(gu,x,bottomY,2,'PipeUp');}else{sprite('PipeDown',x,topY,2);sprite('PipeUp',x,bottomY,2);}}}
 function drawBird(){const frame=birdFrames[[0,1,2,1][bird.frame%4]]||birdFrames[0];sprite(frame,bird.x,bird.y,1.25,bird.rot);}
 function drawScore(){label(score,W/2-1.5,3*H/4,50,'inside','#fff');label(score,W/2,3*H/4,50,'04b_19','#000');}
 function drawPause(){sprite('smallpause',pauseX(),pauseY(),2.4);}
