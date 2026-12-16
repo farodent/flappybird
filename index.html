@@ -52,7 +52,7 @@ function flapBird(){if(!bird.dynamic||bird.y>=H+20)return;lastFlap=sceneTime;bir
 const goldCache={};
 function goldTex(n){if(goldCache[n])return goldCache[n];const im=tex(n);if(!im||!im.complete||!im.naturalWidth)return null;const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;const g=c.getContext('2d');g.drawImage(im,0,0);const d=g.getImageData(0,0,c.width,c.height),a=d.data;for(let i=0;i<a.length;i+=4){const l=(a[i]*.3+a[i+1]*.59+a[i+2]*.11)/255;a[i]=Math.min(255,l*320);a[i+1]=Math.min(255,l*258);a[i+2]=Math.min(255,l*60);}g.putImageData(d,0,0);goldCache[n]=c;return c;}
 function spriteImg(im,x,y,s,smoothName){ctx.save();ctx.translate(x,y);ctx.scale(1,-1);ctx.imageSmoothingEnabled=!nearestTextures.has(smoothName);ctx.drawImage(im,-im.width*s/2,-im.height*s/2,im.width*s,im.height*s);ctx.restore();}
-function spawnPipe(){const q=Math.floor(H/4),y=Math.floor(Math.random()*(q*2-q+1))+q;const ahead=pipes.filter(q=>!q.scored&&q.x>bird.x-60).length;const group={x:W+pipeW,y:-352,py:y,scored:false,gold:(score+ahead+1)%3===0};pipes.push(group);}
+function spawnPipe(){const q=Math.floor(H/4),y=Math.floor(Math.random()*(q*2-q+1))+q;const ahead=pipes.filter(q=>!q.scored&&q.x>bird.x-60).length;const group={x:W+pipeW,y:-352,py:y,scored:false,gold:(score+ahead+1)%100===0};pipes.push(group);}
 function pipeRects(p){return [
 {x:p.x,y:p.y+p.py+pipeH+123.5,w:pipeW,h:pipeH},
 {x:p.x,y:p.y+p.py,w:pipeW,h:pipeH}
