@@ -71,7 +71,7 @@ const sx=p.x+30+birdW/2+2,sy=p.y+H/2+400;
 if(!p.scored&&bird.speed>=1&&bird.speed<=2&&bird.x+r>=sx-2&&bird.x-r<=sx+2&&bird.y+r>=sy-H/2&&bird.y-r<=sy+H/2){p.scored=true;addScore();}
 for(const rec of pipeRects(p)){if(circleRect(bird.x,bird.y,r,rec)){hitPipe();return;}}} 
 }
-function addScore(){score++;if(score>=1000&&!isGold()){goldUnlocked=true;storage.set('goldenBird','true');}if(score===1000)birdFrames=['super-bird-1','super-bird-2','super-bird-3'];playSound('sfx_point.wav');}
+function addScore(){score++;if(score>=3&&!isGold()){goldUnlocked=true;storage.set('goldenBird','true');}if(score===1000)birdFrames=['super-bird-1','super-bird-2','super-bird-3'];playSound('sfx_point.wav');}
 function hitPipe(){if(state!=='playing')return;gameOver();}
 function hitGround(){if(hasHitGround)return;hasHitGround=true;bird.speed=.5;if(state!=='dead'&&state!=='results')gameOver();bird.vy=0;gameOverTimer=.8;resultsTimer=0;}
 function gameOver(){if(state==='dead'||state==='results')return;state='dead';bird.dynamic=true;bird.vy=413.8;bird.anim=0;bird.frame=0;playSound('sfx_hit.caf');setTimeout(()=>playSound('sfx_die.caf'),200);setFlash('#fff',.1,.9,.25);gameOverTimer=.8;}
