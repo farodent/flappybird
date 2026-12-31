@@ -375,7 +375,7 @@ function vhLand(){
  g.putImageData(d,0,0);return vhLandC=c;
 }
 /* ---- eclipse: very rare cosmetic event (1 in 10,000 runs), no text ---- */
-const ECL_CHANCE=1,ECL_T=10;
+const ECL_CHANCE=.0001,ECL_T=10;
 let eclRun=false,eclT=-1,eclDone=false;
 const eclSS=(a,b,t)=>{t=Math.max(0,Math.min(1,(t-a)/(b-a)));return t*t*(3-2*t);};
 const eclD=()=>eclT<0?0:eclSS(0,1.3,eclT)*(1-eclSS(ECL_T-1.3,ECL_T,eclT));
