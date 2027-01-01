@@ -403,7 +403,7 @@ function eclipseSky(){
 function eclipseDim(){const d=eclD();if(d<=0)return;ctx.fillStyle='rgba(8,10,24,'+(.3*d)+')';ctx.fillRect(0,0,W,H);}
 function eclipseGround(){const d=eclD();if(d<=0)return;ctx.fillStyle='rgba(8,10,24,'+(.55*d)+')';ctx.fillRect(0,0,W,224);}
 /* ---- new year fireworks: title screen from midnight to 6 AM on January 1st, plus your first night run that morning. No text. ---- */
-const FW_TEST=false;
+const FW_TEST=true;
 const FW_COLS=[[255,90,90],[255,205,110],[90,220,255],[255,120,220],[120,255,150],[170,130,255],[255,255,255]];
 const fwR=(a,b)=>a+Math.random()*(b-a);
 let fwRun=false,fwPrev='',fwP={rk:[],ps:[],fl:[],next:.5,fin:0,stop:0,clock:0};
